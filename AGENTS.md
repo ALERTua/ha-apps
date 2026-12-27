@@ -2,6 +2,10 @@
 
 Guidance for AI coding agents in this repository. Make small changes, and make sure that each claim agrees with the files.
 
+## Project memory
+
+The traps and the decisions with their reasons are in the project memory. Before you start a task, read this file: [.claude/memory/MEMORY.md](.claude/memory/MEMORY.md).
+
 ## Project overview
 
 ha-apps is a store of Home Assistant apps. Home Assistant gave the name "app" to an add-on in 2026. A user adds the URL of this repository to Home Assistant, and the Supervisor reads the apps from the branch `main`.
