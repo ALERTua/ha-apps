@@ -2,7 +2,7 @@ name: Holos TTS
 # the Supervisor pulls <image>:<version>, so the version is always a tag of the image
 version: "2.5.0"
 slug: holos_tts
-description: Ukrainian text-to-speech (HolosTTS) through Wyoming. Needs an amd64 CPU and about 2 GB of RAM.
+description: Ukrainian text-to-speech through Wyoming.
 url: https://github.com/ALERTua/ha-holos-tts
 image: ghcr.io/alertua/ha-holos-tts
 arch:
