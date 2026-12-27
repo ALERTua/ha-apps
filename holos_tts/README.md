@@ -5,7 +5,7 @@ Ukrainian text-to-speech for Home Assistant. The app runs the [HolosTTS](https:/
 > **This app is heavy.** Before you install it, make sure that your system has:
 >
 > - a 64-bit Intel or AMD processor (amd64). The slowest processor in the measurements below is the Intel N100. The app does not install on a Raspberry Pi or on another ARM board.
-> - 2 GB of free RAM. The app uses about 1.4 GB after its start and about 2 GB after some hours of work.
+> - 2 GB of free RAM. The app uses about 1 GB after its start, and its use grows while it works.
 > - 3 GB of free disk space: 1.6 GB for the image and about 1 GB for the models.
 > - an internet connection at the first start, which downloads about 0.85 GB of models.
 >
@@ -19,7 +19,7 @@ The app makes the speech on the processor, so the wait before each phrase depend
 - Intel N100 with 3 cores for the server and the option "CPU threads" at 2: 1.55 to 5.16 seconds for a phrase. With the default of that option, the speech was about 7 % slower.
 - On a processor without VNNI instructions, the server uses a slower exact calculation. On the Intel Core i5-10400, it adds about 8 % to the time of a phrase.
 - A phrase that comes before the models are loaded waits for them. On the i9-13900HX, such a first phrase took 5.7 seconds.
-- RAM: a new container uses 1.38 GiB with all models loaded. On the i5-10400, after two hours of work with Home Assistant, it used 2.01 GiB.
+- RAM: in a test of this app, a new container used 1.03 GiB with all models loaded. The use grows while the server works. On the i5-10400, a server grew by about 0.6 GB in two hours of work with Home Assistant.
 
 The measurements have no processor that is slower than the Intel N100.
 

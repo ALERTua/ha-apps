@@ -7,7 +7,7 @@ Ukrainian text-to-speech for Home Assistant, through the Wyoming protocol. The a
 The app is heavy. Make sure that your system has:
 
 - a 64-bit Intel or AMD processor (amd64). The slowest processor in the measurements below is the Intel N100. The app does not install on a Raspberry Pi or on another ARM board.
-- 2 GB of free RAM. The app uses about 1.4 GB after its start and about 2 GB after some hours of work.
+- 2 GB of free RAM. The app uses about 1 GB after its start, and its use grows while it works.
 - 3 GB of free disk space: 1.6 GB for the image and about 1 GB for the models.
 - an internet connection at the first start.
 
@@ -47,6 +47,8 @@ The Wyoming protocol has no speed field. Set the speed with the option "Default 
 
 After you change an option, restart the app.
 
+The last seven options of the table are optional. The Configuration tab shows them after you turn on "Show unused optional configuration options". An optional switch that you did not set shows as off, and the app then uses the default of the table.
+
 | Option | Default | What it does |
 |---|---|---|
 | Default voice | `Speaker_67` | The voice for requests that name no voice or an unknown voice. Use a name from the voice list. |
@@ -64,7 +66,7 @@ After you change an option, restart the app.
 | Unload the verbalizer after (seconds) | `0` | Seconds without use, after which the app unloads only the verbalizer. `0` keeps it loaded. |
 | CPU threads | `0` | CPU threads for each model. `0` uses each core that the system gives to the app. |
 
-The README of [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts#configuration) explains each setting of the server in more detail.
+The README of [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts#configuration) explains each variable of the server in more detail.
 
 ## Your own voices
 
@@ -82,25 +84,25 @@ A `.npy` file with 256 numbers also works.
 The app also has an OpenAI-compatible speech API on the port 8000. The [openai_tts](https://github.com/sfortis/openai_tts) integration can use it, and it can set the speed for each request.
 
 - Inside Home Assistant, the address is `http://b1b09d69-holos-tts:8000/v1/audio/speech`. It needs no open port.
-- For a client outside Home Assistant, open the port 8000 in the network settings of the app. The address is then `http://<address of Home Assistant>:8000/v1/audio/speech`.
+- For a client outside Home Assistant, open the port 8000 in the section "Network" of the Configuration tab. To see the port there, turn on "Show disabled ports". The address is then `http://<address of Home Assistant>:8000/v1/audio/speech`.
 
 The README of ha-holos-tts gives the steps for [openai_tts](https://github.com/ALERTua/ha-holos-tts#openai-tts-integration) and for [Music Assistant](https://github.com/ALERTua/ha-holos-tts#music-assistant).
 
 ## The web page
 
 1. Turn on the option "Web page".
-2. Open the port 8000 in the network settings of the app.
+2. Open the port 8000 in the section "Network" of the Configuration tab. To see the port there, turn on "Show disabled ports".
 3. Restart the app, and open `http://<address of Home Assistant>:8000/web/` in a browser.
 
 The page has no password. Turn it on only in a network that you trust.
 
 ## The Hugging Face token
 
-The app downloads public models, so it needs no token. Set the option "Hugging Face token" only when Hugging Face limits the downloads of the first start. A token with the "Read" role is enough. Create it at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+The app downloads public models, so it needs no token. If Hugging Face limits the downloads of the first start, set the option "Hugging Face token". A token with the "Read" role is enough. Create it on the [token page of Hugging Face](https://huggingface.co/settings/tokens).
 
 ## Backups
 
-A backup of the app holds its options and your own voices. It does not hold the models, so it is small. In a test with one voice file, a backup had about 10 KB. After a restore, the app downloads the models again.
+A backup of the app holds its options and your own voices. It does not hold the models, so it is small. In a test with one voice file, a backup had about 20 KB. After a restore, the app downloads the models again.
 
 ## No GPU
 
