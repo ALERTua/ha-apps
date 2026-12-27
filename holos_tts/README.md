@@ -9,6 +9,8 @@ Ukrainian text-to-speech for Home Assistant. The app runs the [HolosTTS](https:/
 > - 3 GB of free disk space: 1.6 GB for the image and about 1 GB for the models.
 > - an internet connection at the first start, which downloads about 0.85 GB of models.
 >
+> If Home Assistant OS runs in a virtual machine, its RAM limit must have room for the peak use of this app. The highest use in the measurements is about 2 GB.
+>
 > The app uses the processor only. Home Assistant OS gives an app no NVIDIA GPU. To use a GPU, run the Docker image `ghcr.io/alertua/ha-holos-tts:latest-cuda` on another computer, and add it to Home Assistant through the Wyoming integration.
 
 ## Make sure that you have enough compute
