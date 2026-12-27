@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # the cooldown applies only to version updates, security updates come at once
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  # the lint tools in pyproject.toml and uv.lock
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3

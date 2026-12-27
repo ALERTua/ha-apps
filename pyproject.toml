@@ -1,0 +1,18 @@
+[project]
+name = "ha-apps"
+version = "0.0.0"
+description = "Home Assistant app store of ALERT. This file only names the lint tools."
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit-uv",
+    "yamllint",
+]
+
+[tool.uv]
+# the store has no Python package to build or to install
+package = false

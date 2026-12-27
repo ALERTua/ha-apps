@@ -1,0 +1,17 @@
+# https://yamllint.readthedocs.io/en/stable/configuration.html
+extends: default
+
+# the packages of the lint tools bring their own YAML files
+ignore:
+  - .venv/
+
+rules:
+  # the files of a Home Assistant app start with no "---" line
+  document-start: disable
+  line-length:
+    max: 120
+  comments:
+    min-spaces-from-content: 1
+  truthy:
+    # GitHub Actions has the key "on", which is a YAML 1.1 boolean
+    check-keys: false

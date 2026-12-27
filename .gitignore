@@ -1,0 +1,10 @@
+__pycache__/
+.venv
+.env
+.idea
+.vscode/
+# git cannot re-include a file under an ignored folder, so ignore the contents, not the folder
+.claude/*
+!.claude/skills/
+!.claude/memory/
+/plans/
