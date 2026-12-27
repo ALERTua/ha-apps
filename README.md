@@ -1,6 +1,6 @@
 # ALERT Home Assistant apps
 
-A store of apps for [Home Assistant](https://www.home-assistant.io/).
+A store of [Home Assistant](https://www.home-assistant.io/) apps.
 
 [![Add this store to your Home Assistant.](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2FALERTua%2Fha-apps)
 
