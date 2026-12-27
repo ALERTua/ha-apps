@@ -1,6 +1,6 @@
 # ALERT Home Assistant apps
 
-A store of apps for [Home Assistant](https://www.home-assistant.io/). Home Assistant gave the name "app" to an add-on in 2026.
+A store of [Home Assistant](https://www.home-assistant.io/) apps.
 
 [![Add this store to your Home Assistant.](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2FALERTua%2Fha-apps)
 
@@ -20,7 +20,7 @@ An app needs a Home Assistant installation with a Supervisor, such as Home Assis
 
 ## Apps
 
-The store has no app yet. The first app is Holos TTS, a Ukrainian text-to-speech server from [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts).
+The store has no app yet.
 
 ## How the store works
 
