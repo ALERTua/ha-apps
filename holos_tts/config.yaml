@@ -7,8 +7,6 @@ url: https://github.com/ALERTua/ha-holos-tts
 image: ghcr.io/alertua/ha-holos-tts
 arch:
   - amd64
-startup: application
-boot: auto
 discovery:
   - wyoming
 # null keeps a port closed on the host. Home Assistant reaches the app by its hostname.
