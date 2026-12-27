@@ -1,0 +1,49 @@
+name: Holos TTS
+# the Supervisor pulls <image>:<version>, so the version is always a tag of the image
+version: "2.5.0"
+slug: holos_tts
+description: Ukrainian text-to-speech (HolosTTS) through Wyoming. Needs an amd64 CPU and about 2 GB of RAM.
+url: https://github.com/ALERTua/ha-holos-tts
+image: ghcr.io/alertua/ha-holos-tts
+arch:
+  - amd64
+discovery:
+  - wyoming
+# null keeps a port closed on the host. Home Assistant reaches the app by its hostname.
+ports:
+  10200/tcp: null
+  8000/tcp: null
+# the public folder of the app, which holds the voices of the user
+map:
+  - type: app_config
+    read_only: true
+environment:
+  VOICES_DIR: /config/voices
+# the server downloads the models and builds the cache again after a restore
+backup_exclude:
+  - "*/huggingface"
+  - "*/stanza"
+  - "*/cache"
+options:
+  default_voice: Speaker_67
+  default_speed: 1.0
+  target_loudness: -16
+  voices_patriotyk: true
+  voices_morkon: true
+  web_ui: false
+  log_level: info
+schema:
+  default_voice: str
+  default_speed: float(0.7,1.3)
+  target_loudness: float(-30,0)
+  voices_patriotyk: bool
+  voices_morkon: bool
+  web_ui: bool
+  log_level: list(debug|info|warning|error|critical)
+  hf_token: password?
+  verbalize: bool?
+  verbalizer_model: list(lilnormalizer|gemma|m2m100)?
+  preload: bool?
+  unload_after_seconds: int(0,)?
+  verbalizer_unload_after_seconds: int(0,)?
+  threads: int(0,)?

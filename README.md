@@ -20,7 +20,9 @@ An app needs a Home Assistant installation with a Supervisor, such as Home Assis
 
 ## Apps
 
-The store has no app yet.
+### [Holos TTS](./holos_tts)
+
+Ukrainian text-to-speech through the Wyoming protocol, from the server [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts). It needs an amd64 processor and about 2 GB of RAM.
 
 ## How the store works
 
