@@ -1,6 +1,6 @@
 # Holos TTS
 
-Ukrainian text-to-speech for Home Assistant, through the Wyoming protocol. The app runs the server [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts) with the [HolosTTS](https://huggingface.co/patriotyk/HolosTTS) model of patriotyk.
+Ukrainian text-to-speech for Home Assistant, through the Wyoming protocol. The app uses [HolosTTS](https://huggingface.co/patriotyk/HolosTTS), a speech model by [Serhiy Stetskovych](https://github.com/patriotyk). The [ha-holos-tts](https://github.com/ALERTua/ha-holos-tts) server runs the model.
 
 ## Before you install
 
